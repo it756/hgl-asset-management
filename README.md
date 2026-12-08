@@ -1,5 +1,7 @@
 # AssetTrack
 
+Repository name: hgl-asset-management.
+
 A lightweight asset register built with plain PHP and MySQL. It has no framework or Composer dependencies.
 
 ## Requirements
