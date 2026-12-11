@@ -513,6 +513,7 @@
             menu.className = 'searchable-select-menu';
             menu.dataset.searchablePortal = 'true';
             menu._searchableOwner = wrapper;
+            if (typeof menu.showPopover === 'function') menu.setAttribute('popover', 'manual');
             menu.setAttribute('role', 'listbox');
             menu.hidden = true;
 
@@ -553,6 +554,7 @@
 
             function closeMenu(restoreSelection) {
                 isOpen = false;
+                if (typeof menu.hidePopover === 'function' && menu.matches(':popover-open')) menu.hidePopover();
                 menu.hidden = true;
                 if (activeSearchableSelectPosition === positionMenu) activeSearchableSelectPosition = null;
                 input.setAttribute('aria-expanded', 'false');
@@ -617,6 +619,7 @@
                 if (input.disabled) return;
                 isOpen = true;
                 menu.hidden = false;
+                if (typeof menu.showPopover === 'function' && !menu.matches(':popover-open')) menu.showPopover();
                 activeSearchableSelectPosition = positionMenu;
                 input.setAttribute('aria-expanded', 'true');
                 toggle.setAttribute('aria-expanded', 'true');
