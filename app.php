@@ -672,7 +672,7 @@ function page_header(string $title): void
         <link rel="stylesheet" href="<?= e(public_asset_url('style.css')) ?>">
     </head>
     <body>
-    <div class="app-preloader" id="app-preloader" aria-hidden="true" role="status" aria-live="polite">
+    <dialog class="app-preloader" id="app-preloader" aria-hidden="true" role="status" aria-live="polite" aria-label="Loading AssetTrack">
         <div class="preloader-card">
             <span class="preloader-brand"><span class="preloader-spinner" aria-hidden="true"></span><span class="preloader-mark">A</span></span>
             <strong>Loading AssetTrack</strong>
@@ -680,7 +680,7 @@ function page_header(string $title): void
             <span class="preloader-track" aria-hidden="true"><span></span></span>
             <span class="preloader-footnote">Just a moment</span>
         </div>
-    </div>
+    </dialog>
     <header class="topbar">
         <?php if ($user): ?><button type="button" class="sidebar-toggle" aria-label="Open menu" aria-controls="app-sidebar" aria-expanded="false">☰</button><?php endif; ?>
         <a class="brand" href="index.php" aria-label="AssetTrack home"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">AssetTrack</span></a>

@@ -525,7 +525,8 @@
             select.parentNode.insertBefore(wrapper, select);
             wrapper.appendChild(input);
             wrapper.appendChild(toggle);
-            document.body.appendChild(menu);
+            var owningDialog = select.closest('dialog');
+            (owningDialog || document.body).appendChild(menu);
             wrapper.appendChild(select);
 
             function positionMenu() {
@@ -567,6 +568,8 @@
                 }
                 setValidity();
             }
+
+            if (owningDialog) owningDialog.addEventListener('close', function () { closeMenu(true); });
 
             function chooseOption(option) {
                 if (!option || option.disabled) return;
@@ -929,6 +932,7 @@
         if (preloader) {
             preloader.classList.add('is-active');
             preloader.setAttribute('aria-hidden', 'false');
+            if (typeof preloader.showModal === 'function' && !preloader.open) preloader.showModal();
         }
     }
 
@@ -965,6 +969,7 @@
             if (preloader) {
                 preloader.classList.remove('is-active');
                 preloader.setAttribute('aria-hidden', 'true');
+                if (typeof preloader.close === 'function' && preloader.open) preloader.close();
             }
         }, remaining);
     }

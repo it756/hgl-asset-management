@@ -138,7 +138,9 @@ td strong { font-weight: 600; }
 .main-content { position: relative; }
 .main-content { transition: opacity .25s ease, filter .25s ease; }
 .main-content.is-loading .container { opacity: .38; filter: blur(1px) saturate(.72); pointer-events: none; }
-.app-preloader { position: fixed; z-index: 2000; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(21, 54, 35, .36), rgba(15, 32, 24, .66)); backdrop-filter: blur(7px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .32s ease, visibility .32s ease; }
+.app-preloader { position: fixed; z-index: 2000; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; display: flex; align-items: center; justify-content: center; padding: 24px; border: 0; color: var(--ink); background: radial-gradient(ellipse at center, rgba(21, 54, 35, .36), rgba(15, 32, 24, .66)); backdrop-filter: blur(7px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .32s ease, visibility .32s ease; }
+.app-preloader:not([open]) { display: none; }
+.app-preloader::backdrop { background: transparent; }
 .app-preloader.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
 .preloader-card { display: grid; width: min(350px, 90vw); justify-items: center; gap: 9px; padding: 29px 32px 24px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.97); box-shadow: 0 24px 70px rgba(9, 29, 17, .32); color: var(--ink); text-align: center; transform: translateY(14px) scale(.96); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
 .app-preloader.is-active .preloader-card { transform: translateY(0) scale(1); }
