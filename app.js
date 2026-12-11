@@ -1299,6 +1299,7 @@
         if (event.submitter && event.submitter.name && !formData.has(event.submitter.name)) {
             formData.append(event.submitter.name, event.submitter.value);
         }
+        if (form.hasAttribute('data-auto-submit')) form.dataset.autoSubmitLastSignature = autoFilterSignature(form, event.submitter);
         var explicitAction = form.getAttribute('action');
         var action = new URL(explicitAction || 'index.php', window.location.href);
 
@@ -1390,10 +1391,21 @@
     });
 
     var autoFilterTimers = new WeakMap();
+    function autoFilterSignature(form, submitter) {
+        var params = new URLSearchParams();
+        new FormData(form).forEach(function (value, key) {
+            params.append(key, typeof value === 'string' ? value : value.name);
+        });
+        if (submitter && submitter.name) params.append(submitter.name, submitter.value);
+        return params.toString();
+    }
     function scheduleAutoFilter(form, delay) {
         window.clearTimeout(autoFilterTimers.get(form));
+        var signature = autoFilterSignature(form);
+        if (signature === form.dataset.autoSubmitLastSignature) return;
         autoFilterTimers.set(form, window.setTimeout(function () {
-            if (form.isConnected && typeof form.requestSubmit === 'function') {
+            if (form.isConnected && typeof form.requestSubmit === 'function' && autoFilterSignature(form) !== form.dataset.autoSubmitLastSignature) {
+                form.dataset.autoSubmitLastSignature = autoFilterSignature(form);
                 form.dataset.autoFiltering = 'true';
                 form.requestSubmit();
             }
